@@ -1,0 +1,27 @@
+{
+  "name": "thermal-fem-video",
+  "private": true,
+  "description": "Remotion presentation video for thermal-fem-visualizer",
+  "scripts": {
+    "dev": "remotion studio",
+    "data": "node scripts/extract-data.mjs",
+    "capture": "node scripts/capture.mjs",
+    "render": "remotion render Presentation out/demo.mp4 --codec h264 --crf 23",
+    "gif": "ffmpeg -y -i out/demo.mp4 -vf \"fps=10,scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle\" out/demo.gif",
+    "still": "remotion still Presentation out/poster.png --frame 370"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.536",
+    "@remotion/google-fonts": "4.0.536",
+    "@remotion/paths": "4.0.536",
+    "@remotion/transitions": "4.0.536",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.536"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "puppeteer-core": "24.25.0",
+    "typescript": "5.9.3"
+  }
+}

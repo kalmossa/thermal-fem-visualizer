@@ -10,3 +10,6 @@ venv
 pcm-thermal/
 docs/
 *.pdf
+
+# Projet vidéo Remotion : ses dépendances npm (node_modules) peuvent peser des centaines de Mo
+video/

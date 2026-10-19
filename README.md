@@ -9,6 +9,10 @@
 [![Live demo](https://img.shields.io/badge/%E2%96%B6%20Live%20demo-thermal--fem--visualizer.onrender.com-34d399?style=for-the-badge)](https://thermal-fem-visualizer.onrender.com)
 <br><sub>Free hosting: the instance sleeps after 15 min of inactivity — first load can take ~30-60s to wake up.</sub>
 
+[![36-second tour of the app](docs/demo.gif)](docs/demo.mp4)
+<br><sub>36-second tour — click for the full-resolution MP4. Every field and curve in it is the
+solver's own output; source in <a href="video/"><code>video/</code></a>.</sub>
+
 A Python solver computes nodal displacements under combined mechanical and thermal
 loading. A Flask REST API exposes it. A single-page HTML5 interface drives it live and
 renders the mesh, the stress and plastic-state fields, the surface profiles and the run
@@ -261,7 +265,8 @@ tools/make_figures.py       regenerates the README figures
 tools/make_offline_data.py  regenerates the page's offline dataset
 tools/make_report.py        regenerates the technical report from live results
 pcm-thermal/                180 PCM simulations, classifier, static page
-docs/                       figures and technical report
+docs/                       figures, technical report, presentation video
+video/                      Remotion source of the presentation video
 ```
 
 `tools/make_report.py` deserves a note: the technical report in `docs/` is generated from
