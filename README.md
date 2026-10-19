@@ -9,6 +9,10 @@
 [![Live demo](https://img.shields.io/badge/%E2%96%B6%20Live%20demo-thermal--fem--visualizer.onrender.com-34d399?style=for-the-badge)](https://thermal-fem-visualizer.onrender.com)
 <br><sub>Free hosting: the instance sleeps after 15 min of inactivity — first load can take ~30-60s to wake up.</sub>
 
+
+https://github.com/user-attachments/assets/b2b956a7-8208-4bb4-be51-b20b271d43eb
+
+
 <br><sub>36-second tour — click for the full-resolution MP4 with sound. Every field and curve in
 it is the solver's own output; source in <a href="video/"><code>video/</code></a>.</sub>
 
