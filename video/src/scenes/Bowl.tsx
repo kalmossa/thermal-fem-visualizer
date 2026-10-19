@@ -33,6 +33,9 @@ const BALLAST = smoothPath(fem.x_cm, bowlBallast);
 const CONCRETE = smoothPath(fem.x_cm, bowlConcrete);
 const BALLAST_LEN = getLength(BALLAST);
 
+// Frame where the "900×" lands; the soundtrack hits on it.
+export const RATIO_AT = 104;
+
 const Stat: React.FC<{ color: string; name: string; value: string; delay: number }> = ({ color, name, value, delay }) => (
   <Rise delay={delay} distance={30}>
     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
@@ -53,7 +56,7 @@ export const Bowl: React.FC = () => {
 
   const concrete = spring({ frame: frame - 14, fps, config: { damping: 200 }, durationInFrames: 30 });
   const ballast = spring({ frame: frame - 26, fps, config: { damping: 200 }, durationInFrames: 62 });
-  const ratio = useSpring(104, BOUNCY);
+  const ratio = useSpring(RATIO_AT, BOUNCY);
 
   const ev = evolvePath(ballast, BALLAST);
   const evC = evolvePath(concrete, CONCRETE);

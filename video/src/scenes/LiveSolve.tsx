@@ -14,7 +14,7 @@ const uyColor = divergingMap(uyMin, uyMax);
 const MESH_W = 920;
 const MESH_H = Math.round((MESH_W * fem.mesh.ly) / fem.mesh.lx);
 const EXAGGERATION = 0.05; // px per µm of displacement
-const LOAD_START = 48;
+export const LOAD_START = 48;
 
 const Slider: React.FC<{ label: string; value: string; fill: number; active?: boolean }> = ({
   label,

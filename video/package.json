@@ -3,10 +3,14 @@
   "private": true,
   "description": "Remotion presentation video for thermal-fem-visualizer",
   "scripts": {
+    "predev": "py scripts/make_audio.py",
     "dev": "remotion studio",
     "data": "node scripts/extract-data.mjs",
     "capture": "node scripts/capture.mjs",
-    "render": "remotion render Presentation out/demo.mp4 --codec h264 --crf 23",
+    "voice": "py scripts/make_voice.py",
+    "audio": "py scripts/make_audio.py",
+    "prerender": "py scripts/make_audio.py",
+    "render": "remotion render Presentation out/demo.mp4 --codec h264 --crf 23 --audio-bitrate 160k",
     "gif": "ffmpeg -y -i out/demo.mp4 -vf \"fps=10,scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle\" out/demo.gif",
     "still": "remotion still Presentation out/poster.png --frame 370"
   },
