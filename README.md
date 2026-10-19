@@ -13,7 +13,7 @@
 https://github.com/user-attachments/assets/b2b956a7-8208-4bb4-be51-b20b271d43eb
 
 
-<br><sub>36-second tour — click for the full-resolution MP4 with sound. Every field and curve in
+<br><sub>36-second tour (sound on). Every field and curve in
 it is the solver's own output; source in <a href="video/"><code>video/</code></a>.</sub>
 
 A Python solver computes nodal displacements under combined mechanical and thermal

@@ -1,7 +1,6 @@
 # Presentation video
 
-The 36-second tour shown at the top of the main README (`docs/demo.mp4`, preview
-`docs/demo.gif`), made with [Remotion](https://www.remotion.dev/).
+The 36-second tour shown at the top of the main README (`docs/demo.mp4`), made with [Remotion](https://www.remotion.dev/).
 
 Nothing in it is drawn by hand. The mesh, the three fields and the settlement curves
 come from the solver's own results — the offline dataset embedded in
@@ -36,7 +35,6 @@ come from the solver's own results — the offline dataset embedded in
 npm install
 npm run dev        # Remotion Studio, live preview
 npm run render     # out/demo.mp4, 1920×1080, 30 fps, with sound
-npm run gif        # out/demo.gif from the MP4, silent preview (needs ffmpeg)
 ```
 
 Rendering regenerates the effects and the music with `py scripts/make_audio.py`
@@ -55,7 +53,7 @@ npm run data       # re-reads the dataset from ../fem_visualizer.html
 npm run capture    # re-captures the interface; start `py app.py` first
 ```
 
-Then copy `out/demo.mp4` and `out/demo.gif` over the ones in `../docs/`.
+Then copy `out/demo.mp4` over `../docs/demo.mp4`, and re-upload it in the GitHub README editor (drag and drop).
 
 ## Layout
 
