@@ -40,6 +40,4 @@ jobs:
           python fem_ballast_beton.py
 
       - name: Vérifier que rien n'a dérivé
-        run: |
-          git diff --stat
-          git diff --quiet || (echo "::error::des artefacts régénérés diffèrent de ceux du dépôt — relance les scripts de tools/ et commite" && exit 1)
+        run: python tools/verifier_derive.py

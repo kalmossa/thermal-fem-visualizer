@@ -273,6 +273,7 @@ fem_visualizer.html         single-page bilingual interface
 test_*.py                   six validation suites
 tools/make_figures.py       regenerates the README figures
 tools/make_offline_data.py  regenerates the page's offline dataset
+tools/verifier_derive.py    checks regenerated artefacts against the repository
 tools/make_report.py        regenerates the technical report from live results
 pcm-thermal/                180 PCM simulations, classifier, static page
 docs/                       figures, technical report, presentation video
