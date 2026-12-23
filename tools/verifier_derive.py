@@ -10,7 +10,8 @@
 Une comparaison octet par octet échoue d'une machine à l'autre sans que rien
 n'ait changé : dernières décimales des flottants, lissage des polices, date de
 création inscrite dans les PDF. On compare donc le contenu : les nombres à une
-tolérance près, les images par leurs pixels. Tout autre fichier modifié par un
+tolérance près, les images par les valeurs tracées, inscrites dans leurs
+métadonnées. Tout autre fichier modifié par un
 générateur est une erreur.
 """
 import io
@@ -20,11 +21,10 @@ import subprocess
 import sys
 
 import numpy as np
+from PIL import Image
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOLERANCE = 1e-6          # relative, et absolue pour les valeurs proches de zéro
-# Écart moyen par pixel, sur une échelle de 0 à 1.
-TOLERANCE_IMAGE = 0.004
 DEBUT, FIN = "const OFFLINE = ", ";\n"
 
 
@@ -71,13 +71,13 @@ def comparer_csv(avant, apres):
 
 
 def comparer_png(avant, apres):
-    from matplotlib.image import imread
+    def valeurs(octets):
+        return json.loads(Image.open(io.BytesIO(octets)).text.get("Valeurs", "null"))
 
-    a, b = (imread(io.BytesIO(o), format="png")[..., :3] for o in (avant, apres))
-    if a.shape != b.shape:
-        return f"les dimensions ont changé : {a.shape} → {b.shape}"
-    ecart = float(np.abs(a - b).mean())
-    return f"l'image a changé (écart moyen {ecart:.4f})" if ecart > TOLERANCE_IMAGE else None
+    a, b = valeurs(avant), valeurs(apres)
+    if a is None or b is None:
+        return "l'image ne porte pas les valeurs qu'elle trace (voir valeurs_tracees)"
+    return None if meme_contenu(a, b) else "les valeurs tracées ont changé"
 
 
 def comparer_pdf(avant, apres):

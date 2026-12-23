@@ -23,6 +23,7 @@ L'assemblage est vectorisé : les matrices B et les jacobiens sont précalculés
 fois pour toutes, les matrices élémentaires sont obtenues par `einsum` et la
 matrice globale par un unique `coo_matrix` (qui somme les doublons).
 """
+import json
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -947,6 +948,16 @@ def compare(p_service=300e3, delta_T=40.0, sleeper_span=0.25,
     }
 
 
+def valeurs_tracees(**series):
+    """Métadonnées PNG portant les valeurs de la figure.
+
+    Le rendu d'une même figure change avec la version de matplotlib ; ses
+    valeurs, non. C'est sur elles que tools/verifier_derive.py juge qu'une image
+    du dépôt est à jour.
+    """
+    return {"Valeurs": json.dumps({k: np.asarray(v).tolist() for k, v in series.items()})}
+
+
 if __name__ == "__main__":
     import matplotlib
     matplotlib.use("Agg")
@@ -994,7 +1005,8 @@ if __name__ == "__main__":
     ax2.grid(True, alpha=0.4)
 
     plt.tight_layout()
-    plt.savefig("w_compare.png", dpi=150)
+    plt.savefig("w_compare.png", dpi=150,
+                metadata=valeurs_tracees(uy_ballast=uy_b, uy_beton=uy_c))
     plt.savefig("w_compare.pdf")
 
     print("=" * 62)

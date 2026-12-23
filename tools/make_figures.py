@@ -18,6 +18,7 @@ sys.path.insert(0, RACINE)
 
 from fem_ballast_beton import (  # noqa: E402
     BALLAST_PARAMS, CONCRETE_PARAMS, CrushableCap, FEMSolver, LinearElastic, Mesh,
+    valeurs_tracees,
 )
 
 SORTIE = os.path.join(RACINE, "docs")
@@ -73,7 +74,8 @@ def main():
                  f"maillage Q4 {nx}×{ny}", fontsize=11)
     fig.tight_layout()
     chemin = os.path.join(SORTIE, "champs.png")
-    fig.savefig(chemin, dpi=130)
+    fig.savefig(chemin, dpi=130, metadata=valeurs_tracees(
+        uy=uy_elem, von_mises=sb.stress_field(U_b), evp=sb.gauss_field("evp") * 100))
     print(f"écrit : {os.path.relpath(chemin, RACINE)}")
 
     _, uy_b = sb.top_profile(U_b)
