@@ -98,6 +98,8 @@ def catalogue():
             "alpha": m["alpha"],
             "model": m["model"],
             "color": m["color"],
+            # le solveur du navigateur a besoin de la loi complète
+            "cap": m.get("cap"),
         }
         for key, m in MATERIALS.items()
     ]

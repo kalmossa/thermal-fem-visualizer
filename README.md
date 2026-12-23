@@ -17,12 +17,12 @@ https://github.com/user-attachments/assets/b2b956a7-8208-4bb4-be51-b20b271d43eb
 it is the solver's own output; source in <a href="video/"><code>video/</code></a>.</sub>
 
 A Python solver computes nodal displacements under combined mechanical and thermal
-loading. A Flask REST API exposes it. A single-page HTML5 interface drives it live and
-renders the mesh, the stress and plastic-state fields, the surface profiles and the run
+loading. A Flask REST API exposes it. A single-page HTML5 interface runs the same solver,
+ported to JavaScript, directly in the browser and renders the mesh, the stress and plastic-state fields, the surface profiles and the run
 history — in English or French, one click apart.
 
-Move a slider and the solver runs. Under the hood it is a real finite element solve, not
-an interpolation and not a lookup table.
+Move a slider and the picture follows while you drag. Under the hood it is a real finite
+element solve, not an interpolation and not a lookup table.
 
 ![Computed fields](docs/champs.png)
 
@@ -110,9 +110,8 @@ py app.py
 
 Open **http://localhost:5000**.
 
-Without a server, double-clicking `fem_visualizer.html` still works: the page falls back
-to an embedded dataset and says so in plain words. A test forbids that dataset from
-drifting away from the solver.
+Without a server, double-clicking `fem_visualizer.html` still works: simulation and
+sleeper bending run in the browser. Only the material catalogue needs the server.
 
 ### Docker
 
@@ -128,11 +127,13 @@ Gunicorn under an unprivileged user, healthcheck on `/api/health`. `render.yaml`
 
 ## Architecture
 
-Three layers, one job each, no overlap.
+The Python solver is the reference. The page carries a JavaScript port of it, because a
+free server takes 7 to 10 s per solve and no slider can feel live through that.
+`test_solveur_navigateur.py` runs both and requires the same numbers.
 
 | Layer | File | Role |
 |---|---|---|
-| Frontend | `fem_visualizer.html` | Single HTML5 page — Canvas 2D, Chart.js, Fetch API, bilingual, no build step |
+| Frontend | `fem_visualizer.html` | Single HTML5 page — solver in a Web Worker, Canvas 2D, Chart.js, bilingual, no build step |
 | REST API | `app.py` | Flask — parameter bounds, rate limiting, caching, security headers, logging |
 | Solver | `fem_ballast_beton.py` | Mesh, constitutive laws, layers, Newton-Raphson, vectorised assembly |
 | Materials | `materials.py` | Track-bed material library, bilingual labels |
@@ -199,10 +200,12 @@ loads. Once fixed, plastic mesh convergence becomes monotone: 2066, 2121, 2133, 
 
 | Defect | Correction |
 |---|---|
-| Progress bar simulated with `setTimeout`, no computation behind it | the frontend calls the solver and reports its real solve time |
+| Progress bar simulated with `setTimeout`, no computation behind it | the page runs the solver and reports its real solve time |
+| A slider moved during a solve was ignored, leaving a stale result on screen | the latest settings are always solved next |
+| Material comparisons never reached the run history | recorded and reloadable like any other run |
 | Overlay tab: "temperature", "flux", "energy" fabricated from sines of position | fields taken from the solver's Gauss points |
 | Twin-rail tab: deflection approximated by Gaussian lobes with unjustified constants | Euler-Bernoulli beam on a Winkler foundation |
-| Offline dataset presented as a live simulation | explicit banner, and a test forbids it from drifting |
+| Offline dataset presented as a live simulation | the page now computes offline too; the dataset only fills the first instant |
 | Colour scale normalised per run, so the picture never changed | scale locked to a reference range, with an auto toggle |
 
 ### Tests
@@ -218,8 +221,9 @@ py -m pytest -v
 | `test_track_beam.py` | 27 | beam on elastic foundation, convergence to Hetényi, equilibrium |
 | `test_profil.py` | 21 | layered profiles, cyclic loading, hardening monotonicity |
 | `test_artefacts.py` | 8 | embedded artefacts and translation dictionaries cannot drift |
+| `test_solveur_navigateur.py` | 14 | the browser solver matches the Python solver (needs Node.js) |
 
-**144 tests.** CI runs them on Python 3.11 to 3.13, then regenerates the figures, the
+**158 tests.** CI runs them on Python 3.11 to 3.13, then regenerates the figures, the
 offline dataset and the exported CSV files and checks they have not drifted from what the
 repository holds.
 
@@ -233,6 +237,9 @@ tangent obtained by finite differences on the full return mapping.
 |---|---|---|
 | Full case, 32×14, 6 increments | ~4 s | **0.7 s** |
 | Newton iterations per increment | ~134 | **8** |
+
+The browser port uses a banded solver and an analytical consistent tangent: about 0.05 to
+0.1 s for the same case, 0.5 s on the finest mesh.
 
 ---
 
@@ -263,7 +270,7 @@ materials.py                track-bed material library
 track_beam.py               sleeper on elastic foundation
 app.py                      Flask REST API
 fem_visualizer.html         single-page bilingual interface
-test_*.py                   five validation suites
+test_*.py                   six validation suites
 tools/make_figures.py       regenerates the README figures
 tools/make_offline_data.py  regenerates the page's offline dataset
 tools/make_report.py        regenerates the technical report from live results
@@ -292,6 +299,9 @@ uses hard links: the four trees do not duplicate 27 MB of byte-identical data.
 
 ## Known limits
 
+- **Consolidated ballast has no solution on its own.** Its preconsolidation (150 kPa)
+  exceeds the cap half-width (80 kPa), so the stress-free state starts outside the yield
+  surface and both solvers diverge. The comparison reports it and shows the others.
 - **No shear failure envelope.** The cap alone does not bound the elastic domain at low
   confinement, so full unloading falls outside the model — the solver refuses it rather
   than returning a number.
